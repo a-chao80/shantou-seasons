@@ -2,86 +2,200 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#15201a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b18">
+  <meta name="description" content="在汕头，连日历都能吃。拨动节气盘，尝二十四味。">
   <title>汕头 · 四时食记</title>
-  <meta name="description" content="转动二十四节气，尝一遍汕头的四季。">
-  <link rel="icon" href="assets/bowls/01.jpg">
-  <link rel="preload" as="image" href="assets/scenes/01.jpg">
-  <link rel="preload" as="image" href="assets/bowls/01.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="terms.js"></script>
-  <script defer src="weather.js"></script>
-  <script defer src="sound.js"></script>
-  <script defer src="main.js"></script>
+  <link rel="icon" href="media/t01.jpg">
+  <style>
+    html,body{background:#061714;margin:0}
+    #feast{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 44%,#245149 0%,#102f2d 31%,#071e1d 62%,#041315);color:#ffedc5;transition:opacity .38s;overflow:hidden;text-align:center;font:17px/1.5 "Songti SC",SimSun,serif}
+    #feast .setting{width:min(76vw,48vh,340px);position:relative;transform:translateY(-6%);animation:present .2s .15s both}
+    #feast svg{width:100%;height:auto;display:block;stroke:none;fill:none;overflow:visible}
+    #feast p{margin:0;letter-spacing:.29em;text-indent:.29em}
+    #feast .word{font-size:clamp(22px,5vw,29px);margin:-1em 0 .5em}
+    #feast #cooking{font-size:14px;color:#f6d5a2;letter-spacing:.18em}
+    #feast #grain{animation:drift 2.2s ease-in-out infinite alternate;transform-origin:160px 142px}
+    #soup{transition:transform .32s cubic-bezier(.17,.59,.32,1)}
+    #swirl{animation:tide 2.2s linear infinite}
+    #feast #shine{transition:stroke-dashoffset .35s}
+    #feast #marks path{transition:stroke .25s}
+    #feast #peek{position:absolute;top:100%;width:max-content;left:50%;transform:translateX(-50%);font:inherit;font-size:14px;margin:1.5em auto 0;color:#ffda9b;letter-spacing:.09em;border:1px solid #ffda9b73;padding:.55em 1.2em;border-radius:4em;background:none}
+    #feast.out{opacity:0;pointer-events:none}
+    #feast.served .setting{animation:none}
+    #feast.served #grain{animation:serve .42s cubic-bezier(.34,.04,.8,.56) forwards}
+    #feast.served .setting{transform:translateY(-6%) scale(1.08);transition:transform .55s ease-in}
+    @keyframes serve{0%{transform:translateY(0)}27%{transform:translateY(-8px)}80%{opacity:1}100%{transform:translateY(42px) rotate(12deg) scale(.29);opacity:0}}
+    @media(max-height:475px){#feast .setting{width:min(41vh,72vw);transform:translateY(-17%)}
+      #feast #peek{margin-top:.4em;min-height:36px}}
+    #feast[hidden],#feast [hidden]{display:none}
+    @keyframes present{from{opacity:0}to{opacity:1}}
+    @keyframes drift{from{transform:translateY(-5px) rotate(-5deg)}to{transform:translateY(7px) rotate(6deg)}}
+    @keyframes tide{to{transform:translateX(-80px)}}
+    @media(prefers-reduced-motion:reduce){#feast *{animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
-  <div class="world" aria-hidden="true">
-    <div id="scenery"><img class="land live" src="assets/scenes/01.jpg" alt=""></div>
-    <div class="shade"></div>
-    <canvas id="weather"></canvas>
+<div id="feast">
+  <div class="setting"><div role="progressbar" aria-label="准备开席" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <svg viewBox="0 0 320 320" aria-hidden="true">
+    <defs>
+      <linearGradient id="glaze" x1="0%" x2="80%" y2="65%"><stop stop-color="#fffbe9"/><stop offset="1" stop-color="#b0c9bc"/></linearGradient>
+      <linearGradient id="cake" x2=".8" y2="1"><stop stop-color="#ffaf77"/><stop offset=".52" stop-color="#ed6253"/><stop offset="1" stop-color="#b63238"/></linearGradient>
+      <linearGradient id="water" x2=".25" y2="1"><stop stop-color="#ffdb80"/><stop offset="1" stop-color="#bc6a32"/></linearGradient>
+      <clipPath id="hull"><path d="M68 169Q82 235 160 235T252 169Z"/></clipPath>
+      <pattern id="waves" width="31" height="16" patternUnits="userSpaceOnUse">
+        <path d="M0 16A15.5 15.5 0 0 1 31 16M4 16A11.5 11.5 0 0 1 27 16M8 16A7.5 7.5 0 0 1 23 16" stroke="#2e6281" stroke-width="1.3"/>
+      </pattern>
+    </defs>
+    <g stroke="#dfba77" stroke-width=".8">
+      <path d="M28 255a145 145 0 1 1 264 0" stroke-opacity=".22" pathLength="100"/>
+      <path id="shine" d="M28 255a145 145 0 1 1 264 0" pathLength="100" stroke="#ffcf78" stroke-dasharray="100" stroke-dashoffset="100" stroke-width="2"/>
+      <g id="marks"></g>
+    </g>
+    <text x="160" y="87" id="percent" font-family="Georgia,serif" letter-spacing="2" text-anchor="middle" font-size="19" fill="#ffdda2">0%</text>
+    <ellipse cx="160" cy="246" rx="65" ry="3" fill="#041416" opacity=".32"/>
+    <path d="M133 221v14q27 7 54 0v-14" stroke="#dfbe71" stroke-width="2" fill="url(#glaze)"/>
+    <path d="M68 169Q82 235 160 235T252 169Z" fill="url(#glaze)"/>
+    <g clip-path="url(#hull)">
+      <rect x="60" y="181" width="200" height="56" fill="url(#waves)"/>
+      <g id="soup" transform="translate(0 71)"><path id="swirl" d="M0 169q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0v88H0Z" fill="url(#water)" opacity=".82"/></g>
+    </g>
+    <ellipse cx="160" cy="169" rx="92" ry="13" stroke="#ffdd98" stroke-width="2" fill="#f3ebd4"/>
+    <ellipse cx="160" cy="169" rx="85" ry="9.5" stroke="#245272" fill="#c1caba"/>
+    <g id="grain">
+     <path d="M160 163C157 151 129 144 133 124C139 97 181 98 187 124C191 144 166 151 160 163Z" fill="url(#cake)" stroke="#ffb781"/>
+     <path stroke="#ffcf97" stroke-width="1.45" d="M160 154C152 144 134 137 140 122C147 105 173 105 180 122C186 137 168 144 160 154ZM145 129H175M160 116V125H147M173 125H165V116M148 133H172M153 138L158 137V145M165 144V137H169"/>
+    </g>
+   </svg>
+   <p class="word">汕头四时食记</p>
+   <p id="cooking">摆好青花碗</p>
+   </div><button type="button" id="peek" hidden>先翻食记</button>
   </div>
-  <div class="stage">
-    <header>
-      <h1><svg viewBox="0 0 64 52" class="symbol" aria-hidden="true">
-        <path d="M32 1v5m-2-1h4M8 17q10 3 24-11 14 14 24 11l-5 4H13zM23 16l9-10 9 10M32 7v10M17 21v7m30-7v7M3 26q10 5 21-5m16 0q11 10 21 5l-6 5H9l-6-5m15 2h28M14 31v10m4-10v10m28-10v10m4-10v10m-23 0v-7h10v7M9 42h46M4 46q7-2 14 0t14 0 14 0 14 0M16 50q5 1 14 0t14 0"/>
-      </svg>汕头<span class="middot">·</span>四时食记</h1>
-      <div class="tools">
-        <button id="audio" aria-pressed="false" aria-label="开启声音" title="开启声音">
-          <svg viewBox="0 0 28 28" class="wave" aria-hidden="true"><path d="M3 12v4M8.5 7v14M14 3v22M19.5 8v12M25 11v6"/><path class="mute" d="M3 3l22 22"/></svg>
-          <span>声音</span>
-        </button>
-        <i class="separator"></i>
-        <button id="browse" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          <span>节气一览</span>
-        </button>
-      </div>
-    </header>
-    <main>
-      <div class="heading">
-        <h2><img id="brush" src="assets/names/01.png" alt="立春"></h2>
-        <span class="stamp" aria-hidden="true">春令</span>
-      </div>
-      <div class="instrument" aria-label="二十四节气转盘" role="group">
-        <div id="dial">
-          <svg id="engraving" viewBox="0 0 600 600" aria-hidden="true"></svg>
-          <div id="ring" aria-label="选择节气" role="group"></div>
-          <button class="plate" id="plate" aria-label="读红桃粿的故事" aria-haspopup="dialog">
-            <img class="food live" src="assets/bowls/01.jpg" alt="">
-          </button>
-          <i class="needle" aria-hidden="true"></i>
-        </div>
-      </div>
-      <article>
-        <div id="verse" aria-live="polite" aria-atomic="true">
-          <h3><i></i><span id="dish">红桃粿</span><i></i></h3>
-          <p id="poem"></p>
-        </div>
-        <button id="read" class="read" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
-          读这一味
-          <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29l-7-6"/></svg>
-        </button>
-      </article>
-    </main>
-    <footer>
-      <button id="play" aria-pressed="false">
-        <span class="transport"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M8 5l11 7-11 7z"/><path class="pause" d="M8 5h1v14H8zM15 5h1v14h-1z"/></svg></span><span>自动流转</span>
-      </button>
-      <div class="progress"><span id="position">01</span><div id="steps"></div><span>24</span></div>
-      <nav aria-label="切换节气">
-        <button id="prev"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M39 8H1l8-7"/></svg><span></span></button>
-        <i class="separator"></i>
-        <button id="next"><span></span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h38l-8-7"/></svg></button>
-      </nav>
-    </footer>
+</div>
+<script>
+const feast=(()=>{
+  const e=document.getElementById('feast'),q=id=>document.getElementById(id),t0=performance.now();
+  let n=0,closed=false,buffered=0;
+  for(let i=0;i<24;i++){
+    const a=(i/23-.5)*4.003;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M160 32v'+(i%6===0?14:7));
+    p.setAttribute('transform','rotate('+(a*180/Math.PI)+' 160 195)');
+    p.setAttribute('stroke','#7e8368');p.setAttribute('stroke-width','2.5');
+    q('marks').append(p);
+  }
+  function paint(){
+    const percent=Math.min(100,Math.round(n));
+    e.querySelector('[role=progressbar]').setAttribute('aria-valuenow',percent);
+    q('percent').textContent=percent+'%';
+    q('soup').setAttribute('transform','translate(0 '+(71*(1-percent/100))+')');
+    q('shine').setAttribute('stroke-dashoffset',100-percent);
+    Array.from(q('marks').children).forEach((p,i)=>p.setAttribute('stroke',i<Math.round(percent*.24)?'#ffdb8c':'#7e8368'));
+    q('cooking').textContent=percent<25?'摆好青花碗':percent<60?'印一枚红桃粿':percent<100?'盛进一年的滋味':'开席了';
+  }
+  function end(){
+    if(closed)return;
+    closed=true;n=100;paint();
+    q('peek').hidden=true;
+    if(performance.now()-t0<375||matchMedia('(prefers-reduced-motion:reduce)').matches){
+      e.hidden=true;return;
+    }
+    e.classList.add('served');
+    setTimeout(()=>e.classList.add('out'),330);
+    setTimeout(()=>e.hidden=true,740);
+  }
+  function mark(v){if(!closed){n+=v;paint()}}
+  // 20 points for actual media buffered at the start. The decoder releases the last 4.
+  function buffer(fraction){
+    const received=Math.min(20,Math.floor(20*fraction));
+    if(received>buffered){mark(received-buffered);buffered=received}
+  }
+  const fallback=setTimeout(()=>{
+    if(closed)return;
+    q('peek').textContent='重新加载';q('peek').onclick=()=>location.reload();q('peek').hidden=false;
+  },8500);
+  function page(read){
+    clearTimeout(fallback);mark(14);
+    setTimeout(()=>{
+      if(closed)return;
+      q('peek').hidden=false;q('peek').textContent='先翻食记';
+      q('peek').onclick=()=>{closed=true;e.hidden=true;read()};
+    },1800);
+  }
+  return {mark,buffer,page,end};
+})();
+</script>
+<link rel="stylesheet" href="table.css?flow">
+<script defer src="terms.js" onload="feast.mark(8)"></script>
+<script defer src="score.js?b" onload="feast.mark(8)"></script>
+<script defer src="media/timeline.js?b" onload="feast.mark(6)"></script>
+<script defer src="journey.js?flow"></script>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="pavilion" viewBox="0 0 64 54">
+  <path d="M32 2v6m-2-1h4M8 18q10 3 24-11 14 14 24 11l-5 4H13zM23 17q8-7 9-10 1 3 9 10M32 8v10M17 22v7m30-7v7M3 27q10 5 21-5 8 7 16 0 11 10 21 5l-6 5H9zM18 28h28M14 33v11m36-11v11M19 33v10m26-10v10M27 44v-8h10v8M9 44h46M4 48h56M17 52h30"/>
+ </symbol>
+ <symbol id="ornament" viewBox="0 0 58 10">
+  <path d="M0 4.8H43M23 7.6h17"/><path class="solid" d="m50 1 2.7 3.8L50 9l-2.7-4.2z"/>
+ </symbol>
+ <symbol id="bookIcon" viewBox="0 0 26 22"><path d="M2 3Q7 1 13 5q6-4 11-2v15q-6-2-11 2-6-4-11-2zM13 5v15M5 7q2.4-.4 5 1M16 8q2-1 5-1"/></symbol>
+</svg>
+
+<div id="world" aria-hidden="true">
+  <div id="glow"></div>
+  <div class="window"><div class="aperture">
+    <video id="reel" muted preload="auto" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback nofullscreen" src="media/seasons.mp4"></video>
+    <canvas id="still" width="720" height="1280"></canvas>
+  </div></div>
+  <div class="edge"></div>
+</div>
+<header>
+  <h1><button id="home" title="回到开场" aria-label="汕头四时食记，回到开场"><svg class="tower"><use href="#pavilion"/></svg>汕头<span>·</span>四时食记</button></h1>
+  <nav>
+    <button id="audio" title="开启声音" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 32 32"><path class="bars" d="M4 13v6M10 8v16M16 3v26M22 9v14M28 13v6"/><path class="mute" d="M4 4l24 24"/></svg><span>听声音</span></button>
+    <i></i>
+    <button id="browse" aria-haspopup="dialog" aria-label="节气一览"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>一览</button>
+  </nav>
+</header>
+<main>
+  <h2 id="name" class="sr" aria-live="polite"></h2>
+  <div id="dial" class="window" role="group" aria-label="二十四节气转盘">
+    <div id="ring"></div>
+    <button id="plate" aria-describedby="hint"></button>
   </div>
-  <dialog id="book" aria-labelledby="bookTitle">
-    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20L20 4"/></svg></button>
-    <div id="page"></div>
-  </dialog>
-  <p role="status" id="notice"></p>
-  <noscript>打开浏览器的 JavaScript 即可拨动节气盘。</noscript>
+</main>
+<aside id="seasonMenu" aria-label="四季选味">
+  <div id="quarters" role="group" aria-label="四季"></div>
+  <div id="tastes"></div>
+</aside>
+<div id="under">
+  <button id="hint"></button>
+</div>
+<footer>
+  <div id="line">
+    <button id="prev"><svg viewBox="0 0 34 12"><path d="M33 9H1l9-7"/></svg><span></span></button>
+    <button id="read" aria-haspopup="dialog"><svg><use href="#bookIcon"/></svg>读这一味</button>
+    <button id="next"><span></span><svg viewBox="0 0 34 12"><path d="M1 9h32l-9-7"/></svg></button>
+  </div>
+  <div class="transport">
+    <span id="position">01</span>
+    <div id="rail">
+      <div id="ticks"></div><i id="pin"></i>
+      <input id="track" type="range" min="0" max="23" step=".01" aria-label="拖动节气刻度">
+    </div>
+    <span>24</span>
+  </div>
+</footer>
+<dialog id="book" aria-labelledby="storyName">
+  <button id="close" aria-label="关闭"><svg viewBox="0 0 28 28"><path d="M5 5l18 18M5 23 23 5"/></svg></button>
+  <section id="paper"></section>
+</dialog>
+<div id="notice" role="status"></div>
+<noscript>请启用 JavaScript，拨动节气盘。</noscript>
 </body>
 </html>
+
+
+
+
+
