@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#15201a">
+  <title>汕头 · 四时食记</title>
+  <meta name="description" content="转动二十四节气，尝一遍汕头的四季。">
+  <link rel="icon" href="assets/bowls/01.jpg">
+  <link rel="preload" as="image" href="assets/scenes/01.jpg">
+  <link rel="preload" as="image" href="assets/bowls/01.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="terms.js"></script>
+  <script defer src="weather.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="world" aria-hidden="true">
+    <div id="scenery"><img class="land live" src="assets/scenes/01.jpg" alt=""></div>
+    <div class="shade"></div>
+    <canvas id="weather"></canvas>
+  </div>
+  <div class="stage">
+    <header>
+      <h1><svg viewBox="0 0 64 52" class="symbol" aria-hidden="true">
+        <path d="M32 1v5m-2-1h4M8 17q10 3 24-11 14 14 24 11l-5 4H13zM23 16l9-10 9 10M32 7v10M17 21v7m30-7v7M3 26q10 5 21-5m16 0q11 10 21 5l-6 5H9l-6-5m15 2h28M14 31v10m4-10v10m28-10v10m4-10v10m-23 0v-7h10v7M9 42h46M4 46q7-2 14 0t14 0 14 0 14 0M16 50q5 1 14 0t14 0"/>
+      </svg>汕头<span class="middot">·</span>四时食记</h1>
+      <div class="tools">
+        <button id="audio" aria-pressed="false" aria-label="开启声音" title="开启声音">
+          <svg viewBox="0 0 28 28" class="wave" aria-hidden="true"><path d="M3 12v4M8.5 7v14M14 3v22M19.5 8v12M25 11v6"/><path class="mute" d="M3 3l22 22"/></svg>
+          <span>声音</span>
+        </button>
+        <i class="separator"></i>
+        <button id="browse" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>节气一览</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <h2><img id="brush" src="assets/names/01.png" alt="立春"></h2>
+        <span class="stamp" aria-hidden="true">春令</span>
+      </div>
+      <div class="instrument" aria-label="二十四节气转盘" role="group">
+        <div id="dial">
+          <svg id="engraving" viewBox="0 0 600 600" aria-hidden="true"></svg>
+          <div id="ring" aria-label="选择节气" role="group"></div>
+          <button class="plate" id="plate" aria-label="读红桃粿的故事" aria-haspopup="dialog">
+            <img class="food live" src="assets/bowls/01.jpg" alt="">
+          </button>
+          <i class="needle" aria-hidden="true"></i>
+        </div>
+      </div>
+      <article>
+        <div id="verse" aria-live="polite" aria-atomic="true">
+          <h3><i></i><span id="dish">红桃粿</span><i></i></h3>
+          <p id="poem"></p>
+        </div>
+        <button id="read" class="read" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          读这一味
+          <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29l-7-6"/></svg>
+        </button>
+      </article>
+    </main>
+    <footer>
+      <button id="play" aria-pressed="false">
+        <span class="transport"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M8 5l11 7-11 7z"/><path class="pause" d="M8 5h1v14H8zM15 5h1v14h-1z"/></svg></span><span>自动流转</span>
+      </button>
+      <div class="progress"><span id="position">01</span><div id="steps"></div><span>24</span></div>
+      <nav aria-label="切换节气">
+        <button id="prev"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M39 8H1l8-7"/></svg><span></span></button>
+        <i class="separator"></i>
+        <button id="next"><span></span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h38l-8-7"/></svg></button>
+      </nav>
+    </footer>
+  </div>
+  <dialog id="book" aria-labelledby="bookTitle">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20L20 4"/></svg></button>
+    <div id="page"></div>
+  </dialog>
+  <p role="status" id="notice"></p>
+  <noscript>打开浏览器的 JavaScript 即可拨动节气盘。</noscript>
+</body>
+</html>
